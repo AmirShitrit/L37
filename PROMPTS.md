@@ -29,3 +29,9 @@ refactor the code such that each step would be in a separate file imported and u
 
 ## Prompt 10
 show the network architecture using matplotlib.
+
+## Prompt 11
+add requirements.txt
+
+## Prompt 12
+make sure the README.md includes all visualizations w/accompanying explanations.
