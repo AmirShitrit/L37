@@ -22,4 +22,10 @@ Define the network architecture using a flattened 784 input layer, a full-connec
 let's compile and train.
 
 ## Prompt 8
-do 1, 2, and 3. also show a confusion matrix and a chart that shows how the accurracy improves as the loss decreases.
+do 1, 2, and 3. also show a confusion matrix and a chart that shows how the accuracy improves as the loss decreases.
+
+## Prompt 9
+refactor the code such that each step would be in a separate file imported and used by main.py.
+
+## Prompt 10
+show the network architecture using matplotlib.
