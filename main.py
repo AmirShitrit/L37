@@ -49,6 +49,26 @@ def load_fashion_mnist():
     return (train_images, train_labels), (test_images, test_labels), class_names
 
 
+def build_model():
+    """Build the neural network architecture."""
+    print("\nBuilding neural network model...")
+
+    model = keras.Sequential([
+        keras.layers.Flatten(input_shape=(28, 28), name='flatten_input'),
+        keras.layers.Dense(128, activation='relu', name='hidden_layer'),
+        keras.layers.Dense(10, activation='softmax', name='output_layer')
+    ])
+
+    print("Model architecture defined successfully!")
+    print("\nModel Summary:")
+    model.summary()
+
+    return model
+
+
 if __name__ == "__main__":
     # Load the Fashion MNIST dataset
     (train_images, train_labels), (test_images, test_labels), class_names = load_fashion_mnist()
+
+    # Build the model
+    model = build_model()

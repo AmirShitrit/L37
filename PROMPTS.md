@@ -14,3 +14,6 @@ Normalize the data so that all pixels' values will be in the range of 0 to 1.
 
 ## Prompt 5
 Apply one-hot encoding to the output labels.
+
+## Prompt 6
+Define the network architecture using a flattened 784 input layer, a full-connected hidden 128 neurons layer with the ReLU activation function, and a 10 neuron output layer with the softmax activation function.
