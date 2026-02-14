@@ -66,9 +66,55 @@ def build_model():
     return model
 
 
+def compile_and_train(model, train_images, train_labels, test_images, test_labels, epochs=10):
+    """Compile and train the model."""
+    print("\nCompiling the model...")
+
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy']
+    )
+
+    print("Model compiled successfully!")
+    print("\nStarting training...")
+
+    history = model.fit(
+        train_images,
+        train_labels,
+        epochs=epochs,
+        batch_size=32,
+        validation_data=(test_images, test_labels),
+        verbose=1
+    )
+
+    print("\nTraining completed!")
+
+    return history
+
+
 if __name__ == "__main__":
     # Load the Fashion MNIST dataset
     (train_images, train_labels), (test_images, test_labels), class_names = load_fashion_mnist()
 
     # Build the model
     model = build_model()
+
+    # Compile and train the model
+    history = compile_and_train(model, train_images, train_labels, test_images, test_labels, epochs=10)
+
+    # Print training summary
+    print("\n" + "="*60)
+    print("TRAINING SUMMARY")
+    print("="*60)
+    print(f"Final training accuracy: {history.history['accuracy'][-1]:.4f}")
+    print(f"Final training loss: {history.history['loss'][-1]:.4f}")
+    print(f"Final validation accuracy: {history.history['val_accuracy'][-1]:.4f}")
+    print(f"Final validation loss: {history.history['val_loss'][-1]:.4f}")
+    print("="*60)
+
+    # Evaluate the model
+    print("\nEvaluating model on test data...")
+    test_loss, test_accuracy = model.evaluate(test_images, test_labels, verbose=0)
+    print(f"Test accuracy: {test_accuracy:.4f}")
+    print(f"Test loss: {test_loss:.4f}")

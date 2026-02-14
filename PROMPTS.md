@@ -17,3 +17,9 @@ Apply one-hot encoding to the output labels.
 
 ## Prompt 6
 Define the network architecture using a flattened 784 input layer, a full-connected hidden 128 neurons layer with the ReLU activation function, and a 10 neuron output layer with the softmax activation function.
+
+## Prompt 7
+let's compile and train.
+
+## Prompt 8
+do 1, 2, and 3. also show a confusion matrix and a chart that shows how the accurracy improves as the loss decreases.
