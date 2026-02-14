@@ -21,8 +21,25 @@ def load_fashion_mnist():
     print(f"\nNumber of training samples: {len(train_images)}")
     print(f"Number of test samples: {len(test_images)}")
     print(f"Image dimensions: {train_images.shape[1]} x {train_images.shape[2]}")
-    print(f"Pixel value range: [{train_images.min()}, {train_images.max()}]")
+    print(f"Pixel value range (before normalization): [{train_images.min()}, {train_images.max()}]")
     print(f"Number of classes: {len(np.unique(train_labels))}")
+
+    # Normalize pixel values to be in the range [0, 1]
+    print("\nNormalizing pixel values to [0, 1] range...")
+    train_images = train_images / 255.0
+    test_images = test_images / 255.0
+    print(f"Pixel value range (after normalization): [{train_images.min()}, {train_images.max()}]")
+
+    # Apply one-hot encoding to labels
+    print("\nApplying one-hot encoding to labels...")
+    print(f"Labels shape (before one-hot encoding): {train_labels.shape}")
+    print(f"Example label before encoding: {train_labels[0]}")
+
+    train_labels = keras.utils.to_categorical(train_labels, 10)
+    test_labels = keras.utils.to_categorical(test_labels, 10)
+
+    print(f"Labels shape (after one-hot encoding): {train_labels.shape}")
+    print(f"Example label after encoding: {train_labels[0]}")
 
     # Class names for Fashion MNIST
     class_names = ['T-shirt/top', 'Trouser', 'Pullover', 'Dress', 'Coat',

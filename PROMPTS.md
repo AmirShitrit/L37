@@ -1,0 +1,16 @@
+# Prompts
+
+## Prompt 1
+We're going to build a neural network that classifies images, from the MNIST fashion dataset, using Keras. Start by Loading the data and printing its shapes.
+
+## Prompt 2
+use uv
+
+## Prompt 3
+invoke this from main.py
+
+## Prompt 4
+Normalize the data so that all pixels' values will be in the range of 0 to 1.
+
+## Prompt 5
+Apply one-hot encoding to the output labels.
